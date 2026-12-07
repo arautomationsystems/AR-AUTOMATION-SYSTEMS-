@@ -1,6 +1,11 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
+/* =====================================
+   AR AUTOMATION SYSTEMS
+   GLOBAL DESIGN SYSTEM
+===================================== */
+
 :root {
     --bg: #090a0c;
     --surface: #121417;
@@ -40,7 +45,10 @@ a {
     margin: auto;
 }
 
-/* HEADER */
+
+/* =====================================
+   HEADER & NAVIGATION
+===================================== */
 
 .header {
     position: sticky;
@@ -141,14 +149,21 @@ a {
     cursor: pointer;
 }
 
-/* HERO */
+
+/* =====================================
+   HERO SECTION
+===================================== */
 
 .hero {
     position: relative;
     overflow: hidden;
     padding: 105px 0 90px;
     background:
-        radial-gradient(ellipse at 80% 40%, rgba(180,140,70,0.14), transparent 42%),
+        radial-gradient(
+            ellipse at 80% 40%,
+            rgba(180,140,70,0.14),
+            transparent 42%
+        ),
         linear-gradient(125deg, #090a0c, #111316);
 }
 
@@ -177,8 +192,9 @@ a {
     color: var(--gold);
 }
 
-.hero-content > p {
-    max-width: 570px;
+.hero-content > p,
+.services-hero p {
+    max-width: 650px;
     color: #b7b7b3;
     font-size: 16px;
     line-height: 1.9;
@@ -229,7 +245,10 @@ a {
     letter-spacing: 2px;
 }
 
-/* HERO VISUAL */
+
+/* =====================================
+   HERO VISUAL
+===================================== */
 
 .hero-visual {
     position: relative;
@@ -340,7 +359,10 @@ a {
     left: 0;
 }
 
-/* BRAND STRIP */
+
+/* =====================================
+   BRAND STRIP
+===================================== */
 
 .brand-strip {
     border-top: 1px solid var(--line);
@@ -363,7 +385,10 @@ a {
     font-style: normal;
 }
 
-/* GENERAL SECTIONS */
+
+/* =====================================
+   GENERAL SECTIONS
+===================================== */
 
 .section {
     padding: 100px 0;
@@ -403,7 +428,10 @@ a {
     white-space: nowrap;
 }
 
-/* SERVICES */
+
+/* =====================================
+   SERVICES CARDS
+===================================== */
 
 .services-section {
     background: #0d0f11;
@@ -464,7 +492,14 @@ a {
     font-weight: 700;
 }
 
-/* APPROACH */
+.service-link a {
+    color: var(--gold);
+}
+
+
+/* =====================================
+   APPROACH SECTION
+===================================== */
 
 .approach-section {
     background: #131518;
@@ -513,7 +548,10 @@ a {
     font-size: 12px;
 }
 
-/* PORTFOLIO */
+
+/* =====================================
+   PORTFOLIO
+===================================== */
 
 .portfolio-grid {
     display: grid;
@@ -579,13 +617,157 @@ a {
     color: var(--gold);
 }
 
-/* CTA */
+
+/* =====================================
+   COMBINED SOLUTIONS
+===================================== */
+
+.combined-section {
+    background: #121518;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.combined-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.combined-grid h2 {
+    font: 700 clamp(36px, 4.5vw, 55px)/1.15 Manrope;
+    letter-spacing: -2px;
+}
+
+.combined-grid h2 span {
+    color: var(--gold);
+}
+
+.combined-grid > div:first-child > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 23px 0 28px;
+}
+
+.combined-visual {
+    display: flex;
+    justify-content: center;
+}
+
+.system-box {
+    width: 100%;
+    max-width: 430px;
+    padding: 27px;
+    background: #0c0e10;
+    border: 1px solid rgba(213,177,109,.35);
+    box-shadow: 0 25px 60px #0005;
+}
+
+.system-heading {
+    display: flex;
+    justify-content: space-between;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.system-heading span {
+    color: #777;
+}
+
+.system-node {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 17px;
+    background: #181b1e;
+    border: 1px solid var(--line);
+}
+
+.system-node > strong {
+    color: var(--gold);
+    font: 700 20px Manrope;
+}
+
+.system-node b {
+    display: block;
+    font: 600 14px Manrope;
+}
+
+.system-node small {
+    color: #999;
+    font-size: 10px;
+}
+
+.system-connector {
+    width: 1px;
+    height: 23px;
+    margin: auto;
+    background: var(--gold);
+}
+
+.system-footer {
+    text-align: center;
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding-top: 22px;
+}
+
+
+/* =====================================
+   PROCESS SECTION
+===================================== */
+
+.process-section {
+    background: #0d0f11;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.process-card {
+    padding: 27px 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+
+.process-card > span {
+    color: var(--gold);
+    font: 700 22px Manrope;
+}
+
+.process-card h3 {
+    margin: 22px 0 9px;
+    font: 600 18px Manrope;
+}
+
+.process-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   CTA SECTION
+===================================== */
 
 .cta-section {
     text-align: center;
     padding: 100px 20px;
     background:
-        radial-gradient(ellipse at 50% 100%, rgba(213,177,109,0.17), transparent 60%),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(213,177,109,0.17),
+            transparent 60%
+        ),
         #111316;
 }
 
@@ -599,7 +781,10 @@ a {
     margin-bottom: 30px;
 }
 
-/* FOOTER */
+
+/* =====================================
+   FOOTER
+===================================== */
 
 .footer {
     background: #070809;
@@ -658,7 +843,31 @@ a {
     font-size: 10px;
 }
 
-/* MOBILE RESPONSIVE */
+
+/* =====================================
+   SERVICES PAGE HERO
+===================================== */
+
+.services-hero {
+    padding: 110px 0 100px;
+    min-height: 440px;
+}
+
+.services-hero > .container {
+    max-width: var(--max-width);
+}
+
+.services-hero p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
 
 @media (max-width: 850px) {
 
@@ -738,10 +947,25 @@ a {
         gap: 40px;
     }
 
+    .combined-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .footer-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
+
+
+/* =====================================
+   SMALL MOBILE DEVICES
+===================================== */
 
 @media (max-width: 550px) {
 
@@ -769,6 +993,14 @@ a {
         height: 235px;
     }
 
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .system-box {
+        padding: 18px;
+    }
+
     .footer-grid {
         grid-template-columns: 1fr 1fr;
     }
@@ -776,4 +1008,10 @@ a {
     .footer-bottom {
         flex-direction: column;
     }
-      }
+
+    .services-hero {
+        padding: 75px 0;
+        min-height: auto;
+    }
+
+}
