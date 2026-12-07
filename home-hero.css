@@ -1,0 +1,468 @@
+
+/* =========================================
+   AR AUTOMATION SYSTEMS
+   CINEMATIC HOMEPAGE HERO
+   This file only styles the homepage hero.
+========================================= */
+
+.ar-hero {
+    position: relative;
+    min-height: 690px;
+    padding: 75px 0 80px;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(111, 75, 26, 0.15), transparent 48%),
+        linear-gradient(120deg, #050505, #10100e 55%, #050505);
+}
+
+/* Background logo watermark */
+
+.ar-hero .hero-watermark {
+    position: absolute;
+    z-index: -1;
+    width: min(650px, 65vw);
+    height: min(650px, 65vw);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.ar-hero .hero-watermark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.20;
+    filter:
+        drop-shadow(0 0 25px rgba(218, 174, 83, 0.25))
+        drop-shadow(0 0 70px rgba(218, 174, 83, 0.13));
+    animation: arLogoFloat 9s ease-in-out infinite;
+}
+
+/* Background glow */
+
+.ar-hero .hero-glow {
+    position: absolute;
+    z-index: -1;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.ar-hero .hero-glow-one {
+    top: -220px;
+    left: 15%;
+    background: rgba(183, 126, 36, 0.13);
+}
+
+.ar-hero .hero-glow-two {
+    bottom: -300px;
+    right: 10%;
+    background: rgba(164, 105, 25, 0.13);
+}
+
+/* Hero layout */
+
+.ar-hero-container {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 55px;
+    min-height: 530px;
+}
+
+/* Hero content */
+
+.ar-hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 690px;
+}
+
+.ar-hero .hero-brand-symbol {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(213, 177, 109, 0.42);
+    background: rgba(10, 10, 10, 0.55);
+    box-shadow:
+        0 0 35px rgba(213, 177, 109, 0.13),
+        inset 0 0 25px rgba(213, 177, 109, 0.08);
+    overflow: hidden;
+}
+
+.ar-hero .hero-brand-symbol img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ar-hero .eyebrow {
+    color: #d9b873;
+    font-size: 10px;
+    letter-spacing: 3.5px;
+    margin-bottom: 24px;
+}
+
+.ar-hero h1 {
+    max-width: 760px;
+    font: 800 clamp(49px, 6vw, 82px)/1.04 Manrope, sans-serif;
+    letter-spacing: -4px;
+    margin-bottom: 25px;
+    color: #f5f1e8;
+}
+
+.ar-hero h1 span {
+    display: block;
+    background: linear-gradient(90deg, #f0d18e, #b98b42, #f2d69d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ar-hero-description {
+    max-width: 610px;
+    color: #b9b6ae;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.ar-hero .hero-feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: 24px;
+    color: #c9a65e;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
+
+.ar-hero .hero-buttons {
+    margin-top: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.ar-hero .btn {
+    min-height: 53px;
+    padding: 15px 24px;
+    font-size: 12px;
+}
+
+.ar-hero .btn-primary {
+    background: linear-gradient(110deg, #d7b46e, #f0d394);
+    color: #14110a;
+    border: 1px solid #d7b46e;
+    box-shadow: 0 8px 35px rgba(204, 157, 73, 0.15);
+}
+
+.ar-hero .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(204, 157, 73, 0.25);
+}
+
+.ar-hero .btn-secondary {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #eee9df;
+    background: rgba(0,0,0,0.25);
+}
+
+.ar-hero .btn-secondary:hover {
+    border-color: #d7b46e;
+    color: #d7b46e;
+}
+
+.ar-hero .hero-caption {
+    margin-top: 38px;
+    color: #77746e;
+    font-size: 9px;
+    letter-spacing: 2.4px;
+}
+
+/* Right side visual */
+
+.ar-hero-visual {
+    min-height: 440px;
+}
+
+.ar-hero .visual-circle {
+    border-color: rgba(213,177,109,0.24);
+    box-shadow: 0 0 35px rgba(213,177,109,0.04);
+}
+
+.ar-hero .circle-one {
+    width: 440px;
+    height: 290px;
+}
+
+.ar-hero .circle-two {
+    width: 360px;
+    height: 360px;
+}
+
+.ar-hero .visual-card {
+    width: min(370px, 92%);
+    padding: 30px;
+    background: linear-gradient(145deg, rgba(35,32,26,0.96), rgba(10,11,12,0.96));
+    border: 1px solid rgba(213,177,109,0.48);
+    box-shadow:
+        0 30px 100px rgba(0,0,0,0.65),
+        0 0 45px rgba(213,177,109,0.08);
+    transform: rotate(-3deg);
+    backdrop-filter: blur(10px);
+}
+
+.ar-hero .visual-heading {
+    font-size: 43px;
+    margin: 38px 0;
+}
+
+.ar-hero .visual-heading span {
+    color: #d9b873;
+}
+
+.ar-hero .visual-line {
+    background: linear-gradient(90deg, #d9b873, transparent);
+}
+
+/* Floating labels */
+
+.ar-hero .floating-label {
+    background: rgba(23,22,19,0.92);
+    border-color: rgba(213,177,109,0.23);
+    color: #e6d9bc;
+    backdrop-filter: blur(8px);
+}
+
+.ar-hero .label-one {
+    top: 35px;
+    right: -5px;
+}
+
+.ar-hero .label-two {
+    bottom: 35px;
+    left: -10px;
+}
+
+/* Small background particles */
+
+.ar-hero .hero-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.ar-hero .hero-particles span {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #e0bd75;
+    opacity: 0.6;
+    box-shadow: 0 0 12px #e0bd75;
+    animation: arParticle 5s ease-in-out infinite;
+}
+
+.ar-hero .hero-particles span:nth-child(1) { top: 18%; left: 12%; }
+.ar-hero .hero-particles span:nth-child(2) { top: 31%; left: 42%; animation-delay: 1s; }
+.ar-hero .hero-particles span:nth-child(3) { top: 22%; right: 16%; animation-delay: 2s; }
+.ar-hero .hero-particles span:nth-child(4) { top: 67%; left: 19%; animation-delay: 1.5s; }
+.ar-hero .hero-particles span:nth-child(5) { top: 75%; right: 25%; animation-delay: 2.5s; }
+.ar-hero .hero-particles span:nth-child(6) { top: 48%; right: 8%; animation-delay: 0.5s; }
+.ar-hero .hero-particles span:nth-child(7) { top: 85%; left: 48%; animation-delay: 3s; }
+.ar-hero .hero-particles span:nth-child(8) { top: 12%; left: 65%; animation-delay: 2s; }
+.ar-hero .hero-particles span:nth-child(9) { top: 54%; left: 5%; animation-delay: 1.2s; }
+
+@keyframes arLogoFloat {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.17;
+    }
+    50% {
+        transform: scale(1.045);
+        opacity: 0.24;
+    }
+}
+
+@keyframes arParticle {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.25;
+    }
+    50% {
+        transform: translateY(-13px);
+        opacity: 0.8;
+    }
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+    .ar-hero {
+        padding: 65px 0 60px;
+    }
+
+    .ar-hero-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .ar-hero-content {
+        text-align: center;
+        margin: auto;
+    }
+
+    .ar-hero .hero-brand-symbol {
+        margin: 0 auto 25px;
+    }
+
+    .ar-hero h1 {
+        font-size: clamp(46px, 9vw, 68px);
+        letter-spacing: -2.5px;
+    }
+
+    .ar-hero-description {
+        margin: auto;
+    }
+
+    .ar-hero .hero-feature-list,
+    .ar-hero .hero-buttons {
+        justify-content: center;
+    }
+
+    .ar-hero .hero-caption {
+        margin-top: 28px;
+    }
+
+    .ar-hero-visual {
+        min-height: 390px;
+        width: 100%;
+    }
+
+    .ar-hero .hero-watermark {
+        width: min(500px, 90vw);
+        height: min(500px, 90vw);
+        top: 48%;
+    }
+
+    .ar-hero .label-one {
+        right: 5%;
+    }
+
+    .ar-hero .label-two {
+        left: 5%;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+    .ar-hero {
+        padding: 55px 0 45px;
+    }
+
+    .ar-hero .hero-watermark {
+        width: 350px;
+        height: 350px;
+        max-width: 100vw;
+        max-height: 100vw;
+        top: 43%;
+    }
+
+    .ar-hero .hero-watermark img {
+        opacity: 0.22;
+    }
+
+    .ar-hero .hero-brand-symbol {
+        width: 88px;
+        height: 88px;
+    }
+
+    .ar-hero .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+        line-height: 1.8;
+    }
+
+    .ar-hero h1 {
+        font-size: clamp(42px, 11vw, 55px);
+        letter-spacing: -2.3px;
+    }
+
+    .ar-hero-description {
+        font-size: 14px;
+    }
+
+    .ar-hero .hero-feature-list {
+        gap: 10px 14px;
+        font-size: 10px;
+    }
+
+    .ar-hero .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ar-hero .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .ar-hero-visual {
+        min-height: 335px;
+    }
+
+    .ar-hero .visual-card {
+        width: min(310px, 88%);
+        padding: 23px;
+    }
+
+    .ar-hero .visual-heading {
+        font-size: 36px;
+        margin: 29px 0;
+    }
+
+    .ar-hero .circle-one {
+        width: 300px;
+        height: 230px;
+    }
+
+    .ar-hero .circle-two {
+        width: 270px;
+        height: 270px;
+    }
+
+    .ar-hero .floating-label {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+
+    .ar-hero .label-one {
+        top: 8px;
+        right: 0;
+    }
+
+    .ar-hero .label-two {
+        bottom: 10px;
+        left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ar-hero .hero-watermark img,
+    .ar-hero .hero-particles span {
+        animation: none;
+    }
+}
