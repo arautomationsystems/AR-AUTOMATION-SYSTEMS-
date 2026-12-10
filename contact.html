@@ -4,188 +4,499 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact AR Automation Systems for website development, WhatsApp automation and AI calling solutions.">
-    <title>Contact Us | AR Automation Systems</title>
+
+    <title>Contact AR Automation Systems | Let's Talk</title>
+
+    <meta name="description"
+          content="Discuss your website development, WhatsApp automation or AI calling requirements with AR Automation Systems.">
+
+    <meta name="theme-color" content="#070908">
+
+    <link rel="icon" href="images/logo.png" type="image/png">
     <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
+
 <body>
+
+<!-- HEADER -->
 
 <header class="site-header">
     <div class="container header-inner">
-        <a href="index.html" class="logo-placeholder">
-            <img src="images/logo.png" alt="AR Automation Systems Logo"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+
+        <a href="index.html"
+           class="logo-placeholder"
+           aria-label="AR Automation Systems Home">
+
+            <img src="images/logo.png"
+                 alt="AR Automation Systems Logo">
+
             <span class="logo-fallback">AR</span>
         </a>
 
-        <button class="menu-toggle" id="menuToggle"
-                aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
 
         <nav class="navigation" id="navigation">
             <a href="index.html">Home</a>
             <a href="services.html">Services</a>
             <a href="solutions.html">Solutions</a>
-            <a href="work.html">Our Work</a>
             <a href="about.html">About</a>
             <a href="contact.html" class="nav-cta active">Let's Talk</a>
         </nav>
+
     </div>
 </header>
 
+
 <main>
+
+    <!-- CONTACT HERO -->
+
     <section class="services-hero">
+
         <div class="container">
-            <span class="eyebrow">CONTACT AR AUTOMATION SYSTEMS</span>
-            <h1>Let's discuss your <span>next idea.</span></h1>
+
+            <span class="eyebrow">
+                START A CONVERSATION
+            </span>
+
+            <h1>
+                Let's build something
+                <span>meaningful.</span>
+            </h1>
+
             <p>
-                Tell us about your business and what you want to build.
-                We'll connect with you on WhatsApp to discuss the requirements.
+                Every business has different requirements.
+                Tell us what you are looking to build,
+                improve or automate. Let's explore the right
+                solution together.
             </p>
+
         </div>
+
     </section>
 
+
+    <!-- CONTACT SECTION -->
+
     <section class="section">
+
         <div class="container">
+
             <div class="contact-layout">
 
+                <!-- LEFT CONTENT -->
+
                 <div class="contact-info">
-                    <span class="eyebrow">GET IN TOUCH</span>
-                    <h2>Start a conversation.</h2>
+
+                    <span class="eyebrow">
+                        GET IN TOUCH
+                    </span>
+
+                    <h2>
+                        Tell us what's
+                        on your mind.
+                    </h2>
+
                     <p>
-                        Whether you need a business website, WhatsApp automation
-                        or an AI calling solution, share your requirement with us.
+                        Whether you need a professional website,
+                        structured WhatsApp communication or
+                        an AI-powered calling workflow, start
+                        by sharing your requirements with us.
                     </p>
 
-                    <div class="contact-detail">
-                        <span class="eyebrow">WHATSAPP BUSINESS</span>
-                        <h3>+91 92413 18798</h3>
-                        <a href="https://wa.me/919241318798"
-                           target="_blank" rel="noopener noreferrer"
-                           class="text-link">Chat on WhatsApp →</a>
-                    </div>
 
                     <div class="contact-detail">
-                        <span class="eyebrow">EMAIL</span>
-                        <h3>Email details coming soon</h3>
+
+                        <span class="eyebrow">
+                            DIRECT CONTACT
+                        </span>
+
+                        <h3>WhatsApp</h3>
+
                         <p>
-                            For now, please use WhatsApp for all project enquiries.
+                            Connect with us directly to discuss
+                            your business requirements.
                         </p>
+
+                        <a href="https://wa.me/919241318798"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-link">
+
+                            +91 92413 18798 →
+                        </a>
+
                     </div>
 
+
                     <div class="contact-detail">
-                        <span class="eyebrow">SERVICES</span>
+
+                        <span class="eyebrow">
+                            WHAT WE CAN DISCUSS
+                        </span>
+
+                        <h3>Our Capabilities</h3>
+
                         <p>Website Development</p>
                         <p>WhatsApp Automation</p>
                         <p>AI Calling Agents</p>
                         <p>Connected Business Solutions</p>
+
                     </div>
+
+
+                    <div class="contact-detail">
+
+                        <span class="eyebrow">
+                            OUR APPROACH
+                        </span>
+
+                        <h3>Clarity before technology.</h3>
+
+                        <p>
+                            We first understand your requirement,
+                            then discuss the suitable approach,
+                            scope and technical possibilities.
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div class="contact-form-wrapper">
-                    <span class="eyebrow">PROJECT ENQUIRY</span>
-                    <h2>Tell us what you need.</h2>
 
-                    <form class="contact-form" id="whatsappEnquiryForm"
+                <!-- ENQUIRY FORM -->
+
+                <div class="contact-form-wrapper">
+
+                    <span class="eyebrow">
+                        PROJECT ENQUIRY
+                    </span>
+
+                    <h2>
+                        Share your requirement.
+                    </h2>
+
+                    <form class="contact-form"
+                          id="whatsappEnquiryForm"
                           onsubmit="sendToWhatsApp(event)">
 
-                        <label for="customerName">Your name</label>
-                        <input type="text" id="customerName" name="name"
-                               placeholder="Enter your name" required>
+                        <label for="customerName">
+                            Your name *
+                        </label>
 
-                        <label for="businessName">Business / Organisation</label>
-                        <input type="text" id="businessName" name="business"
-                               placeholder="Enter business name">
+                        <input
+                            type="text"
+                            id="customerName"
+                            name="name"
+                            placeholder="Enter your name"
+                            autocomplete="name"
+                            required
+                        >
 
-                        <label for="serviceNeeded">Service you're interested in</label>
-                        <select id="serviceNeeded" name="service" required>
-                            <option value="">Select a service</option>
-                            <option value="Website Development">Website Development</option>
-                            <option value="WhatsApp Automation">WhatsApp Automation</option>
-                            <option value="AI Calling Agent">AI Calling Agent</option>
-                            <option value="Combined Business Solution">Combined Business Solution</option>
-                            <option value="Other Enquiry">Other Enquiry</option>
+
+                        <label for="businessName">
+                            Business / Organisation
+                        </label>
+
+                        <input
+                            type="text"
+                            id="businessName"
+                            name="business"
+                            placeholder="Enter business name"
+                        >
+
+
+                        <label for="customerPhone">
+                            Your phone number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="customerPhone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                        >
+
+
+                        <label for="serviceNeeded">
+                            Service you're interested in *
+                        </label>
+
+                        <select
+                            id="serviceNeeded"
+                            name="service"
+                            required
+                        >
+
+                            <option value="">
+                                Select a service
+                            </option>
+
+                            <option value="Website Development">
+                                Website Development
+                            </option>
+
+                            <option value="WhatsApp Automation">
+                                WhatsApp Automation
+                            </option>
+
+                            <option value="AI Calling Agent">
+                                AI Calling Agent
+                            </option>
+
+                            <option value="Combined Business Solution">
+                                Combined Business Solution
+                            </option>
+
+                            <option value="Other Enquiry">
+                                Other Enquiry
+                            </option>
+
                         </select>
 
-                        <label for="projectMessage">Tell us about your requirement</label>
-                        <textarea id="projectMessage" name="message"
-                                  rows="5" placeholder="Briefly describe your project..."
-                                  required></textarea>
 
-                        <button type="submit" class="btn btn-primary">
-                            Send Enquiry on WhatsApp →
+                        <label for="projectMessage">
+                            Describe your requirement *
+                        </label>
+
+                        <textarea
+                            id="projectMessage"
+                            name="message"
+                            rows="6"
+                            placeholder="Tell us briefly what you want to build or automate..."
+                            required
+                        ></textarea>
+
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            Continue on WhatsApp →
                         </button>
 
+
                         <p class="form-note">
-                            Your enquiry will be prepared in WhatsApp.
-                            It will only be sent after you press Send in WhatsApp.
+                            Your details will be prepared in a
+                            WhatsApp message. Nothing is sent
+                            automatically. You can review the
+                            message and press Send yourself.
                         </p>
+
                     </form>
+
                 </div>
 
             </div>
+
         </div>
+
     </section>
+
+
+    <!-- FINAL CTA -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            <span class="eyebrow">
+                READY WHEN YOU ARE
+            </span>
+
+            <h2>
+                Let's turn your
+                <span>requirement into a solution.</span>
+            </h2>
+
+            <p>
+                Start a direct conversation with AR Automation
+                Systems and discuss the possibilities for your business.
+            </p>
+
+            <a href="https://wa.me/919241318798"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+
+                Chat on WhatsApp →
+            </a>
+
+        </div>
+
+    </section>
+
 </main>
 
-<footer class="site-footer">
-    <div class="container footer-inner">
-        <div>
-            <a href="index.html" class="footer-brand">AR AUTOMATION SYSTEMS</a>
-            <p>Beyond Digital. Into Intelligent.</p>
+
+<!-- FOOTER -->
+
+<footer class="ar-footer">
+
+    <div class="container">
+
+        <div class="ar-footer-grid">
+
+            <div class="ar-footer-brand">
+
+                <a href="index.html" class="ar-footer-logo">
+
+                    <img src="images/logo.png"
+                         alt="AR Automation Systems">
+
+                    <span>
+                        AR AUTOMATION
+                        <small>SYSTEMS</small>
+                    </span>
+
+                </a>
+
+                <p>
+                    Digital experiences and intelligent automation
+                    designed around practical business needs.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>EXPLORE</h4>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Our Services</a>
+                <a href="solutions.html">Solutions</a>
+
+            </div>
+
+
+            <div>
+
+                <h4>OUR SERVICES</h4>
+
+                <a href="website-development.html">
+                    Website Development
+                </a>
+
+                <a href="whatsapp-automation.html">
+                    WhatsApp Automation
+                </a>
+
+                <a href="ai-calling.html">
+                    AI Calling Agents
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h4>GET IN TOUCH</h4>
+
+                <a href="contact.html">
+                    Contact Us
+                </a>
+
+                <a href="https://wa.me/919241318798"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    WhatsApp: +91 92413 18798
+
+                </a>
+
+            </div>
+
         </div>
 
-        <div class="footer-links">
-            <a href="index.html">Home</a>
-            <a href="services.html">Services</a>
-            <a href="work.html">Our Work</a>
-            <a href="contact.html">Contact</a>
+
+        <div class="ar-footer-bottom">
+
+            <span>
+                © <span data-year></span>
+                AR Automation Systems. All rights reserved.
+            </span>
+
+            <span>
+                Beyond Digital. Into Intelligent.
+            </span>
+
         </div>
 
-        <p class="copyright">
-            © <span data-year></span> AR Automation Systems. All rights reserved.
-        </p>
     </div>
+
 </footer>
+
 
 <script src="script.js"></script>
 
 <script>
+/* CONTACT FORM */
+
 function sendToWhatsApp(event) {
+
     event.preventDefault();
 
-    const name = document.getElementById("customerName").value.trim();
-    const business = document.getElementById("businessName").value.trim();
-    const service = document.getElementById("serviceNeeded").value;
-    const message = document.getElementById("projectMessage").value.trim();
+    const form = event.target;
 
-    if (!name || !service || !message) {
-        alert("Please fill in all required fields.");
+    if (!form.checkValidity()) {
+        form.reportValidity();
         return;
     }
 
-    const whatsappNumber = "919241318798";
+    const name =
+        document.getElementById("customerName").value.trim();
 
-    const whatsappMessage =
-`Hello AR Automation Systems!
+    const business =
+        document.getElementById("businessName").value.trim();
 
-I would like to enquire about your services.
+    const phone =
+        document.getElementById("customerPhone").value.trim();
 
-Name: ${name}
-Business / Organisation: ${business || "Not provided"}
-Service Required: ${service}
+    const service =
+        document.getElementById("serviceNeeded").value;
 
-Project Requirement:
-${message}
+    const message =
+        document.getElementById("projectMessage").value.trim();
 
-Please contact me to discuss further.
 
-Thank you.`;
+    const whatsappMessage = [
+        "Hello AR Automation Systems!",
+        "",
+        "I would like to discuss a requirement.",
+        "",
+        "Name: " + name,
+        "Business: " + (business || "Not provided"),
+        "Phone: " + (phone || "Not provided"),
+        "Service: " + service,
+        "",
+        "Requirement:",
+        message,
+        "",
+        "Please contact me to discuss further."
+    ].join("\n");
+
 
     const whatsappURL =
-        "https://wa.me/" + whatsappNumber +
-        "?text=" + encodeURIComponent(whatsappMessage);
+        "https://wa.me/919241318798?text=" +
+        encodeURIComponent(whatsappMessage);
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+    window.open(
+        whatsappURL,
+        "_blank",
+        "noopener,noreferrer"
+    );
+
 }
 </script>
 
