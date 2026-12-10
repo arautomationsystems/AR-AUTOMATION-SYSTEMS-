@@ -1,77 +1,109 @@
 
 /* ==========================================
    AR AUTOMATION SYSTEMS
-   Navigation + Motion System
+   Navigation + Interaction System
 ========================================== */
 
-/* MOBILE NAVIGATION */
+document.addEventListener("DOMContentLoaded", function () {
 
-const menuToggle = document.getElementById("menuToggle");
-const navigation = document.getElementById("navigation");
+    /* MOBILE NAVIGATION */
 
-if (menuToggle && navigation) {
-    menuToggle.addEventListener("click", function () {
-        navigation.classList.toggle("open");
+    const menuToggle = document.getElementById("menuToggle");
+    const navigation = document.getElementById("navigation");
 
-        const isOpen = navigation.classList.contains("open");
+    function closeMenu() {
+        if (!menuToggle || !navigation) return;
 
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-    });
-}
+        navigation.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    }
 
-/* CLOSE MOBILE MENU AFTER NAVIGATION */
+    if (menuToggle && navigation) {
 
-if (navigation) {
-    navigation.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-            navigation.classList.remove("open");
+        menuToggle.addEventListener("click", function () {
 
-            if (menuToggle) {
-                menuToggle.textContent = "☰";
-                menuToggle.setAttribute("aria-expanded", "false");
+            const isOpen = navigation.classList.toggle("open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+        navigation.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeMenu();
             }
         });
-    });
-}
 
-/* CURRENT YEAR */
+        document.addEventListener("click", function (event) {
+            const clickedInsideMenu = navigation.contains(event.target);
+            const clickedToggle = menuToggle.contains(event.target);
 
-document.querySelectorAll("[data-year]").forEach(function (element) {
-    element.textContent = new Date().getFullYear();
-});
-
-/* ACTIVE NAVIGATION */
-
-const currentPage = window.location.pathname.split("/").pop() || "index.html";
-
-document.querySelectorAll(".navigation a").forEach(function (link) {
-    const linkPage = link.getAttribute("href");
-
-    if (linkPage === currentPage) {
-        link.classList.add("active");
-    } else {
-        link.classList.remove("active");
+            if (!clickedInsideMenu && !clickedToggle) {
+                closeMenu();
+            }
+        });
     }
-});
 
-/* LOGO FALLBACK */
 
-document.querySelectorAll(".logo-placeholder img").forEach(function (logo) {
-    logo.addEventListener("error", function () {
-        logo.style.display = "none";
+    /* CURRENT YEAR */
 
-        const fallback = logo.nextElementSibling;
+    document.querySelectorAll("[data-year]").forEach(function (element) {
+        element.textContent = new Date().getFullYear();
+    });
 
-        if (fallback) {
-            fallback.style.display = "grid";
+
+    /* ACTIVE NAVIGATION */
+
+    const currentPage =
+        window.location.pathname.split("/").pop() || "index.html";
+
+    document.querySelectorAll(".navigation a").forEach(function (link) {
+
+        const linkPage = link.getAttribute("href");
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.classList.remove("active");
+            link.removeAttribute("aria-current");
         }
     });
-});
 
-/* SCROLL REVEAL ANIMATIONS */
 
-(function () {
+    /* LOGO FALLBACK */
+
+    document.querySelectorAll(".logo-placeholder img").forEach(function (logo) {
+
+        function showFallback() {
+            logo.style.display = "none";
+
+            const fallback = logo.nextElementSibling;
+
+            if (fallback) {
+                fallback.style.display = "grid";
+            }
+        }
+
+        logo.addEventListener("error", showFallback);
+
+        if (logo.complete && logo.naturalWidth === 0) {
+            showFallback();
+        }
+    });
+
+
+    /* SCROLL REVEAL ANIMATIONS */
+
     const revealSelectors = [
         ".section-heading",
         ".service-card",
@@ -80,74 +112,130 @@ document.querySelectorAll(".logo-placeholder img").forEach(function (logo) {
         ".approach-item",
         ".ar-service-card",
         ".ar-approach-item",
-        ".portfolio-card",
-        ".ar-project-card",
         ".combined-grid > div",
+        ".ar-approach-copy",
+        ".system-box",
         ".contact-info",
         ".contact-form-wrapper",
         ".cta-section .container",
         ".ar-final-cta .container"
     ];
 
-    const elements = document.querySelectorAll(revealSelectors.join(","));
+    const revealElements = document.querySelectorAll(
+        revealSelectors.join(",")
+    );
 
-    elements.forEach(function (element, index) {
-        if (!element.hasAttribute("data-reveal")) {
-            element.setAttribute("data-reveal", "up");
-        }
+    if ("IntersectionObserver" in window) {
 
-        if (
-            element.matches(
-                ".service-card, .ar-service-card, .process-card, .portfolio-card, .ar-project-card"
-            )
-        ) {
-            element.style.transitionDelay = (index % 4) * 80 + "ms";
-        }
-    });
+        const observer = new IntersectionObserver(
+            function (entries, currentObserver) {
 
-    if (!("IntersectionObserver" in window)) {
-        elements.forEach(function (element) {
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        currentObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -35px 0px"
+            }
+        );
+
+        revealElements.forEach(function (element, index) {
+
+            if (!element.hasAttribute("data-reveal")) {
+                element.setAttribute("data-reveal", "up");
+            }
+
+            if (
+                element.matches(
+                    ".service-card, .ar-service-card, .process-card"
+                )
+            ) {
+                element.style.transitionDelay =
+                    (index % 4) * 70 + "ms";
+            }
+
+            observer.observe(element);
+        });
+
+    } else {
+
+        revealElements.forEach(function (element) {
             element.classList.add("is-visible");
         });
-        return;
     }
 
-    const observer = new IntersectionObserver(function (entries, currentObserver) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                currentObserver.unobserve(entry.target);
+
+    /* BUTTON PRESS FEEDBACK */
+
+    document.querySelectorAll(".btn, .ar-button").forEach(function (button) {
+
+        button.addEventListener("pointerdown", function () {
+            button.style.transform = "scale(.97)";
+        });
+
+        ["pointerup", "pointerleave", "pointercancel"].forEach(
+            function (eventName) {
+
+                button.addEventListener(eventName, function () {
+                    button.style.transform = "";
+                });
             }
-        });
-    }, {
-        threshold: 0.12,
-        rootMargin: "0px 0px -35px 0px"
+        );
     });
 
-    elements.forEach(function (element) {
-        observer.observe(element);
-    });
-})();
 
-/* BUTTON PRESS FEEDBACK */
+    /* CONTACT CONFIGURATION */
 
-document.querySelectorAll(".btn, .ar-button").forEach(function (button) {
-    button.addEventListener("pointerdown", function () {
-        button.style.transform = "scale(.97)";
-    });
+    window.AR_CONTACT = {
+        whatsapp: "919241318798"
+    };
 
-    ["pointerup", "pointerleave", "pointercancel"].forEach(function (eventName) {
-        button.addEventListener(eventName, function () {
-            button.style.transform = "";
-        });
-    });
+
+    /* CONTACT FORM TO WHATSAPP */
+
+    window.sendToWhatsApp = function (event) {
+
+        if (event) {
+            event.preventDefault();
+        }
+
+        const form = event ? event.target : null;
+
+        if (!form) return;
+
+        const formData = new FormData(form);
+
+        const name = formData.get("name") || "";
+        const phone = formData.get("phone") || "";
+        const service = formData.get("service") || "";
+        const message = formData.get("message") || "";
+
+        const whatsappMessage = [
+            "Hello AR Automation Systems,",
+            "",
+            "I would like to discuss a requirement.",
+            "",
+            "Name: " + name,
+            "Phone: " + phone,
+            "Service: " + service,
+            "Requirement: " + message
+        ].join("\n");
+
+        const whatsappURL =
+            "https://wa.me/" +
+            window.AR_CONTACT.whatsapp +
+            "?text=" +
+            encodeURIComponent(whatsappMessage);
+
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    };
+
+
+    console.log("AR Automation Systems loaded successfully.");
+
 });
-
-/* CONTACT DETAILS */
-
-const AR_CONTACT = {
-    whatsapp: "919241318798",
-    email: ""
-};
-
-console.log("AR Automation Systems motion system loaded.");
